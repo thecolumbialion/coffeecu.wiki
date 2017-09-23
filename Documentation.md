@@ -132,4 +132,4 @@ When photos get deleted after running map deploy, move them back with this comma
 cp /opt/coffeecu-photos/* /opt/coffeecu/current/bundle/upload
 
 ## If you want to test locally, here's how to add the database dump 
-mongorestore -h 127.0.0.1 --port 3001 -d meteor dump/meteor
+mongorestore -h 127.0.0.1 --port 3001 -d meteor PATH-TO-DB-DUMP
