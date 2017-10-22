@@ -133,3 +133,6 @@ cp /opt/coffeecu-photos/* /opt/coffeecu/current/bundle/upload
 
 ## If you want to test locally, here's how to add the database dump 
 mongorestore -h 127.0.0.1 --port 3001 -d meteor PATH-TO-DB-DUMP
+
+## Can't deploy because of an UglifyJS issue?
+Try the following 'meteor remove ecmascript' and then 'meteor add ecmascript'
