@@ -5,11 +5,11 @@
 We run this site on a Digital Ocean maintained by the ADI team. 
 For those authorized to work on the site, you need to generate a key that we use to authenticate your device before accessing the site.
 To generate this key, go to Terminal and type:
-“ssh-keygen -t rsa -b 4096”
-“ssh-keygen -t rsa”
+`ssh-keygen -t rsa -b 4096`
+`ssh-keygen -t rsa`
 
 Do not enter a passphrase or password — just click enter until the key is generated. This command will print out a fingerprint from your key. Since we need the full key, use vim or nano on the file path the key is saved in. Note: a fingerprint will look something like this:
-“SHA256:AnrDG1bkV9u4HZ6CVw4Qvo8EXkhPpyzxf+Bhn+GZnLU” 
+`SHA256:AnrDG1bkV9u4HZ6CVw4Qvo8EXkhPpyzxf+Bhn+GZnLU`
 
 You will need the file path to the public key for deploying the app, so be sure to save it. 
 Once you have gotten the actual key, log into the Digital ocean account. Click the profile photo image, go to settings, then security, and an account for your name. In the box that pops up, paste your full key. If done correctly, you will now be able to ssh into the droplet from your computer by typing:
@@ -99,18 +99,18 @@ if you haven’t used docker yet:
 - install docker from site
 - cd into directory with the project
 - build your docker image
-    - “docker build -t {app name} .” 
+    - `docker build -t {app name} .` 
         - make sure docker file is in the directory
         - period at end is important — tells this to work in current directory 
     - for local development
-        - comment out “ADD . /home/ubuntu/app” with a “#” in Dockerfile
-        - to run: “docker run -it --rm -p 3000:3000 -v "$PWD:/home/ubuntu/app" {app-name}”
+        - comment out `ADD . /home/ubuntu/app` with a `#` in Dockerfile
+        - to run: `docker run -it --rm -p 3000:3000 -v "$PWD:/home/ubuntu/app" {app-name}`
     - for production
-        - uncomment line: “ADD . /home/ubuntu/app”
-        - to run: “docker run -it --rm -p 3000:3000 {app-name}”
+        - uncomment line: `ADD . /home/ubuntu/app`
+        - to run: `docker run -it --rm -p 3000:3000 {app-name}`
 
 ## Checking logs
-Run “mup logs -f” to get live logs from the droplet
+Run `mup logs -f` to get live logs from the droplet
 
 ## Where is the app?
 Trying to access the app from the droplet? For most cases, you should not need to do this. Refer to the Meteor Up (mup) instructions for more information. However, if you really need to, ssh root@coffeecu.com. Then type “cd .. % cd opt”. The app will be in the coffeecu directory. The mongo setup is in the mongodb directory. 
@@ -120,16 +120,15 @@ Trying to access the app from the droplet? For most cases, you should not need t
 CoffeeCU runs of the Meteor email package. For a basic example of how it works, see https://github.com/middlelogic/emailMailgunExample. Note the Meteor.startup function is located in smtp.js for CoffeeCU. The private information (port, domain, password, etc). Is stored in settings.json
 
 ## Image Upload
-this is the file path to the photos library
-/opt/coffeecu/current/bundle/.uploads/tmp
+this is the file path to the photos library: `/opt/coffeecu/current/bundle/.uploads/tmp`
 
 line 50 on client/admin/admin.js -- the second parameter was off because he original Meteor.userID() refers to the user wanting to make whatever changes. all you had to do was change that to this.owner so that it refers to the correct account. 
 
-Copies all current user photos to another directory
-cp /opt/coffeecu/current/bundle/upload/*  /opt/coffeecu-photos  
+Copies all current user photos to another directory:
+`cp /opt/coffeecu/current/bundle/upload/*  /opt/coffeecu-photos`  
 
-When photos get deleted after running map deploy, move them back with this command 
-cp /opt/coffeecu-photos/* /opt/coffeecu/current/bundle/upload
+When photos get deleted after running map deploy, move them back with this command: 
+`cp /opt/coffeecu-photos/* /opt/coffeecu/current/bundle/upload`
 
 ## Can't deploy because of an UglifyJS issue?
 Try the following 'meteor remove ecmascript' and then 'meteor add ecmascript'
