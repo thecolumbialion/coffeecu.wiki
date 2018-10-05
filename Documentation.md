@@ -27,6 +27,7 @@ To simplify the deployment process we use Meteor Up, a great tool that allows yo
 To use it, follow the instructions on the Github (https://github.com/zodern/meteor-up) page exactly. If you run into an error during the process, you most likely did not follow the instructions exactly. Make sure to try again 
 
 You mup.js file should look like this
+```
 > module.exports = {
 >   servers: {
 >     one: {
@@ -92,7 +93,7 @@ You mup.js file should look like this
 >     }
 >   }
 > };
-
+```
 
 ## Docker
 if you haven’t used docker yet:
