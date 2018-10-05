@@ -121,7 +121,7 @@ Trying to access the app from the droplet? For most cases, you should not need t
 CoffeeCU runs of the Meteor email package. For a basic example of how it works, see https://github.com/middlelogic/emailMailgunExample. Note the Meteor.startup function is located in smtp.js for CoffeeCU. The private information (port, domain, password, etc). Is stored in settings.json
 
 ## Image Upload
-this is the file path to the photos library: `/opt/coffeecu/current/bundle/.uploads/tmp`
+this is the file path to the photos library: `/opt/coffeecu/current/bundle/upload`
 
 line 50 on client/admin/admin.js -- the second parameter was off because he original Meteor.userID() refers to the user wanting to make whatever changes. all you had to do was change that to this.owner so that it refers to the correct account. 
 
