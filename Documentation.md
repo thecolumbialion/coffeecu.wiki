@@ -3,7 +3,7 @@
 # Documentation:
 ## Access the server:
 We run this site on a Digital Ocean maintained by the ADI team. 
-For those authorized to work on the site, you need to generate a key that we use to authenticate your device before accessing the site.
+For those authorized to work on the site, you need to generate a key to authenticate your device before accessing the site.
 To generate this key, go to Terminal and type:
 `ssh-keygen -t rsa -b 4096`
 `ssh-keygen -t rsa`
@@ -26,7 +26,7 @@ To simplify the deployment process we use Meteor Up, a great tool that allows yo
 
 To use it, follow the instructions on the Github (https://github.com/zodern/meteor-up) page exactly. If you run into an error during the process, you most likely did not follow the instructions exactly. Make sure to try again 
 
-You mup.js file should look like this
+You mup.js file should look like this:
 ```
 > module.exports = {
 >   servers: {
@@ -96,7 +96,7 @@ You mup.js file should look like this
 ```
 
 ## Docker
-if you haven’t used docker yet:
+If you haven’t used docker yet:
 - install docker from site
 - cd into directory with the project
 - build your docker image
