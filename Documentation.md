@@ -22,6 +22,29 @@ For trouble shooting, you can visit https://www.digitalocean.com/community/tutor
 
 
 ## Deployment:
+
+### Steps to deploy: 
+0. If you haven’t deployed previously, install MUP 
+`$ npm install -g mup`
+1. FIRST STEP: `ssh` into coffee@CU:
+`$ ssh root@coffeecu.com`
+2. save images 
+This is the file path to the photos library: `/opt/coffeecu/current/bundle/upload`
+Copies all current user photos to another directory: 
+`$ cp /opt/coffeecu/current/bundle/upload/* /opt/coffeecu-photos`
+3. Need two files in `.deploy/` folder
+`MUP.js` will be uploaded to github when it is updated
+`settings.js` is same as our local version 
+4. cd into coffee@cu 
+5. Run setup command 
+`$ mup setup`
+6. Run deploy command 
+`$ mup deploy` 
+7. LAST STEP: Move photos Back 
+When photos get deleted after running map deploy, move them back with this command: 
+`$ cp /opt/coffeecu-photos/* /opt/coffeecu/current/bundle/upload`
+
+## What is Meteor Up (MUP)?
 To simplify the deployment process we use Meteor Up, a great tool that allows you to deploy a Meteor app to a server. 
 
 To use it, follow the instructions on the Github (https://github.com/zodern/meteor-up) page exactly. If you run into an error during the process, you most likely did not follow the instructions exactly. Make sure to try again 
