@@ -33,7 +33,7 @@ For trouble shooting, you can visit https://www.digitalocean.com/community/tutor
    * Copies all current user photos to another directory: 
 `$ cp /opt/coffeecu/current/bundle/upload/* /opt/coffeecu-photos`
 3. Need two files in `.deploy/` folder: 
-   * **`MUP.js`** will be uploaded to github when it is updated
+   * **`mup.js`** will be uploaded to github when it is updated
    * **`settings.js`** is same as our local version 
 4. `cd` into coffee@cu 
 5. Run setup command: 
