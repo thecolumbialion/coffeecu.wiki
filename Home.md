@@ -1,1 +1,1 @@
-Welcome to the coffeecu wiki!
+Welcome to the Coffee@CU Wiki!
